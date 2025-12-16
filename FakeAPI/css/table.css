@@ -1,0 +1,115 @@
+/* Table - Anime Style */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(16px);
+  position: relative;
+  z-index: 1;
+}
+
+thead {
+  background: linear-gradient(90deg, #0f172a, #1d2433);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+tbody tr:nth-child(odd) {
+  background: rgba(17, 24, 39, 0.9);
+}
+
+tbody tr:hover {
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.25), #020617);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.6),
+    0 10px 25px rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+tbody tr {
+  transition:
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+td {
+  border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+  color: #e5e7eb;
+}
+
+.table-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.96);
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.08s ease;
+}
+
+.btn-sm.edit {
+  color: #38bdf8;
+}
+
+.btn-sm.edit:hover {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+}
+
+.btn-sm.delete {
+  color: #f97373;
+}
+
+.btn-sm.delete:hover {
+  background: rgba(30, 64, 175, 0.2);
+  border-color: rgba(248, 113, 113, 0.9);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.75);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  th:nth-child(3),
+  td:nth-child(3),
+  th:nth-child(6),
+  td:nth-child(6) {
+    display: none;
+  }
+}

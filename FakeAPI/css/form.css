@@ -1,0 +1,156 @@
+/* Form - Anime Style */
+
+.card {
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 18px 18px 20px;
+  margin-bottom: 24px;
+  background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.4), #020617);
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(55, 65, 81, 0.5);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: flex-end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d1d5db;
+}
+
+input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.08s ease;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+input:focus {
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.7),
+    0 0 18px rgba(59, 130, 246, 0.6);
+  background: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+}
+
+input.error {
+  border-color: #f97373;
+  background: rgba(127, 29, 29, 0.25);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.6);
+}
+
+.error-message {
+  font-size: 11px;
+  color: #fecaca;
+}
+
+.btn-primary {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5, #ec4899);
+  color: #f9fafb;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow:
+    0 14px 30px rgba(59, 130, 246, 0.5),
+    0 0 22px rgba(236, 72, 153, 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease,
+    opacity 0.15s ease;
+  min-width: 140px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+  box-shadow:
+    0 20px 40px rgba(59, 130, 246, 0.7),
+    0 0 30px rgba(236, 72, 153, 0.8);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow:
+    0 8px 18px rgba(31, 41, 55, 0.9),
+    0 0 14px rgba(56, 189, 248, 0.6);
+}
+
+.btn-primary[disabled] {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.helper {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

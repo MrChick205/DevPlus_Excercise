@@ -1,0 +1,336 @@
+/* Anime-style dark theme */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  color: #e5e7eb;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.1), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(96, 165, 250, 0.2), transparent 55%),
+    linear-gradient(135deg, #020617 0%, #0b1120 45%, #1f2937 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: radial-gradient(circle at top left, #111827 0, #020617 60%);
+  border-radius: 22px;
+  padding: 24px 26px 32px;
+  box-shadow:
+    0 30px 60px rgba(15, 23, 42, 0.85),
+    0 0 0 1px rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light rays / anime glow */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    conic-gradient(
+      from 180deg at 50% 50%,
+      rgba(94, 234, 212, 0.1),
+      rgba(59, 130, 246, 0.5),
+      rgba(244, 114, 182, 0.6),
+      rgba(59, 130, 246, 0.5),
+      rgba(94, 234, 212, 0.1)
+    );
+  opacity: 0.18;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.container > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+  .container {
+    padding: 18px 14px 24px;
+    border-radius: 18px;
+  }
+}
+
+/* Notification Modal - Anime Style */
+.notification-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at top,
+    rgba(15, 23, 42, 0.92),
+    rgba(15, 23, 42, 0.98)
+  );
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  padding: 24px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.notification-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.notification-modal {
+  background: radial-gradient(
+    circle at top left,
+    rgba(30, 64, 175, 0.7),
+    #020617
+  );
+  border-radius: 20px;
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.95),
+    0 0 0 1px rgba(55, 65, 81, 0.85);
+  text-align: center;
+  position: relative;
+
+  transform: translateY(12px) scale(0.94);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.22s ease;
+}
+
+.notification-overlay.open .notification-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.notification-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  filter: drop-shadow(0 0 20px currentColor);
+}
+
+.notification-icon.success {
+  color: #34d399;
+  text-shadow: 0 0 24px rgba(52, 211, 153, 0.8);
+}
+
+.notification-icon.error {
+  color: #f87171;
+  text-shadow: 0 0 24px rgba(248, 113, 113, 0.8);
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.notification-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.notification-message {
+  font-size: 14px;
+  color: #d1d5db;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.notification-close-btn {
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5);
+  color: #f9fafb;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px rgba(59, 130, 246, 0.5),
+    0 0 18px rgba(79, 70, 229, 0.6);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+  min-width: 120px;
+}
+
+.notification-close-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 32px rgba(59, 130, 246, 0.7),
+    0 0 26px rgba(79, 70, 229, 0.8);
+}
+
+.notification-close-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Confirm Modal - Anime Style */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at top,
+    rgba(15, 23, 42, 0.92),
+    rgba(15, 23, 42, 0.98)
+  );
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  padding: 24px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.confirm-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.confirm-modal {
+  background: radial-gradient(
+    circle at top left,
+    rgba(30, 64, 175, 0.7),
+    #020617
+  );
+  border-radius: 20px;
+  max-width: 440px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.95),
+    0 0 0 1px rgba(55, 65, 81, 0.85);
+  text-align: center;
+  position: relative;
+
+  transform: translateY(12px) scale(0.94);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 0.22s ease;
+}
+
+.confirm-overlay.open .confirm-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.confirm-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.8));
+  color: #fbbf24;
+  text-shadow: 0 0 24px rgba(251, 191, 36, 0.8);
+}
+
+.confirm-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.confirm-message {
+  font-size: 14px;
+  color: #d1d5db;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  white-space: pre-line;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-btn {
+  padding: 10px 28px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+  min-width: 120px;
+}
+
+.confirm-cancel {
+  background: rgba(55, 65, 81, 0.9);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.confirm-cancel:hover {
+  background: rgba(75, 85, 99, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.8);
+}
+
+.confirm-ok {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  color: #f9fafb;
+  box-shadow:
+    0 10px 24px rgba(239, 68, 68, 0.5),
+    0 0 18px rgba(248, 113, 113, 0.6);
+}
+
+.confirm-ok:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 32px rgba(239, 68, 68, 0.7),
+    0 0 26px rgba(248, 113, 113, 0.8);
+}
+
+.confirm-btn:active {
+  transform: translateY(0) scale(0.98);
+}
